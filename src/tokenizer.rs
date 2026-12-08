@@ -11,10 +11,10 @@ pub enum Token {
     Pipe,
     And,
     Or,
-    Ampersand,
-    RedirectIn,
-    RedirectOut,
-    AppendOut,
+    Background,
+   InputRedirect,
+   OutputRedirect,
+    AppendRedirect,
     Semicolon,
 }
 
@@ -51,16 +51,16 @@ pub fn tokenize(clean_input: &str) -> Result<Vec<Token>, String> {
                     if chars.peek() == Some(&'>') {
                         chars.next();
                         position += 1;
-                        tokens.push(Token::AppendOut);
+                        tokens.push(Token::AppendRedirect);
                     } else {
-                        tokens.push(Token::RedirectOut);
+                        tokens.push(Token::OutputRedirect);
                     }
                 } else if ch == '<' {
                     if token_started {
                         tokens.push(Token::Word(std::mem::take(&mut current_token)));
                         token_started = false;
                     }
-                    tokens.push(Token::RedirectIn);
+                    tokens.push(Token::InputRedirect);
                 } else if ch == ';' {
                     if token_started {
                         tokens.push(Token::Word(std::mem::take(&mut current_token)));
@@ -77,7 +77,7 @@ pub fn tokenize(clean_input: &str) -> Result<Vec<Token>, String> {
                         position += 1;
                         tokens.push(Token::And);
                     } else {
-                        tokens.push(Token::Ampersand);
+                        tokens.push(Token::Background);
                     }
                 } else if ch == '|' {
                     if token_started {

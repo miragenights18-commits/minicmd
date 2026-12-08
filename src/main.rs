@@ -1,5 +1,6 @@
 use std::io::{self, Write};
 mod tokenizer;
+mod parser;
 
 use tokenizer::Token;
 
@@ -39,18 +40,16 @@ fn main() {
 
         for token in tokens {
             match token {
-                Token::Word(s) => println!("Word({:?})", s),
-                Token::Pipe => println!("Pipe (|)"),
-                Token::And => println!("And (&&)"),
-                Token::Or => println!("Or (||)"),
-                Token::Ampersand => println!("Ampersand (&)"),
-                Token::RedirectIn => println!("RedirectIn (<)"),
-                Token::RedirectOut => println!("RedirectOut (>)"),
-                Token::AppendOut => println!("AppendOut (>>)"),
-                Token::Semicolon => println!("Semicolon (;)"),
-                
-                // Token::Comma => println!("Comma (,)"),
-            }
+              Token::Word(w) => println!("Word ({})", w),
+              Token::Pipe => println!("Pipe (|)"),
+              Token::And => println!("And (&&)"),
+              Token::Or => println!("Or (||)"),
+              Token::Background => println!("Background (&)"),
+              Token::InputRedirect => println!("InputRedirect (<)"),
+              Token::OutputRedirect => println!("OutputRedirect (>)"),
+              Token::AppendRedirect => println!("AppendRedirect (>>)"),
+              Token::Semicolon => println!("Semicolon (;)"),
+}
         }
     }
 }
