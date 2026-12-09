@@ -1,66 +1,66 @@
-use crate::Token;
+use crate::tokenizer::Token;
 
 
 
 #[derive(Debug, PartialEq)]
-struct SimpleCommand {
-    assignment: Vec<Assignment>,
-    program: Option<String>,
-    args: Vec<String>,
-    redirections: Vec<Redirection>,
+pub struct SimpleCommand {
+    pub assignment: Vec<Assignment>,
+    pub program: Option<String>,
+    pub args: Vec<String>,
+    pub redirections: Vec<Redirection>,
 }
 
 #[derive(Debug, PartialEq)]
-enum Redirection {
-    Input { fd: Option<u32>, target: String },
-    Output { fd: Option<u32>, target: String },
-    Append { fd: Option<u32>, target: String },
-    Duplicate { fd: Option<u32>, target: String },
+pub enum Redirection {
+     Input { fd: Option<u32>, target: String },
+ Output { fd: Option<u32>, target: String },
+     Append { fd: Option<u32>, target: String },
+     Duplicate { fd: Option<u32>, target: String },
 }
 
 #[derive(Debug, PartialEq)]
-struct Assignment {
-    name: String,
-    value: String,
+pub struct Assignment {
+    pub name: String,
+    pub value: String,
 }
 
 #[derive(Debug, PartialEq)]
-struct Pipeline {
-    commands: Vec<SimpleCommand>,
+pub struct Pipeline {
+    pub commands: Vec<SimpleCommand>,
 }
 
 #[derive(Debug, PartialEq)]
-enum LogicalOperator {
+pub enum LogicalOperator {
     And,
     Or,
 }
 
 #[derive(Debug, PartialEq)]
-struct AndOr {
-    first: Pipeline,
-    rest: Vec<(LogicalOperator, Pipeline)>,
+pub struct AndOr {
+    pub first: Pipeline,
+    pub rest: Vec<(LogicalOperator, Pipeline)>,
 }
 
 #[derive(Debug, PartialEq)]
-enum ListSeparator {
+pub enum ListSeparator {
     Semicolon,
     Background,
 }
 
 #[derive(Debug, PartialEq)]
-struct ListItem {
-    command: AndOr,
-    separator: Option<ListSeparator>,
+pub struct ListItem {
+    pub command: AndOr,
+    pub separator: Option<ListSeparator>,
 }
 
 #[derive(Debug, PartialEq)]
-struct CommandList {
-    items: Vec<ListItem>,
+pub struct CommandList {
+    pub items: Vec<ListItem>,
 }
 
-struct Parser {
-    tokens: Vec<Token>,
-    position: usize,
+pub struct Parser {
+    pub tokens: Vec<Token>,
+    pub position: usize,
 }
 
 impl Parser {
